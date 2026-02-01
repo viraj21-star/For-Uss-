@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Valentine 💌</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+        background: pink;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    .screen {
+        display: none;
+        height: 100vh;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .screen.active {
+        display: flex;
+    }
+
+    h1 {
+        font-size: 2em;
+        margin-bottom: 20px;
+    }
+
+    button {
+        padding: 15px 30px;
+        margin: 10px;
+        font-size: 1.2em;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .yes-btn {
+        background-color: #ff6b81;
+        color: white;
+    }
+
+    .no-btn {
+        background-color: #ffe6e6;
+        color: #ff4d4d;
+        position: absolute;
+    }
+
+    .final-message {
+        font-size: 2em;
+        color: red;
+    }
+
+    /* Hearts animation */
+    .heart {
+        position: absolute;
+        font-size: 24px;
+        animation: float 5s linear infinite;
+        pointer-events: none;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<!-- Screen 1: Welcome -->
+<div class="screen active" id="welcome">
+    <h1>Hi 🌹, I made something special for you 💌</h1>
+    <button class="yes-btn" onclick="nextScreen('surprise')">See Surprise 💖</button>
+</div>
+
+<!-- Screen 2: Surprise / Proposal -->
+<div class="screen" id="surprise">
+    <h1>Will you be my Valentine? 💞</h1>
+    <button class="yes-btn" onclick="nextScreen('final')">Yes 💌</button>
+    <button class="no-btn" id="noBtn">No 😢</button>
+</div>
+
+<!-- Screen 3: Final message -->
+<div class="screen" id="final">
+    <h1 class="final-message">Yay! You said YES 💖</h1>
+    <p>I’m so happy! You made my day ❤️</p>
+</div>
+
+<script>
+    // Function to go to next screen
+    function nextScreen(screenId){
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(screenId).classList.add('active');
+    }
+
+    // Moving No button
+    const noBtn = document.getElementById('noBtn');
+    noBtn.addEventListener('mouseover', function(){
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 50);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    });
+
+    // Alert if clicked
+    noBtn.addEventListener('click', function(){
+        alert("Are you sure? Please don't say NO ❤️");
+    });
+
+    // Optional: Heart animation
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.innerText = '💖';
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+        heart.style.fontSize = (10 + Math.random() * 30) + 'px';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+    }
+    setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
